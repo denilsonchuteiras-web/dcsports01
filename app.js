@@ -80,6 +80,14 @@ function homeMarkup() {
   <section class="section"><div class="section-head"><div><div class="section-kicker">SELEÇÃO DC SPORTS</div><h2>ESCOLHA SEU<br>PRÓXIMO JOGO.</h2></div><p>Modelos para diferentes tipos de campo. Veja o catálogo e consulte nossa equipe para confirmar numeração e disponibilidade.</p></div>
     <div class="product-grid">${catalogProducts.slice(0,3).map(productCard).join("") || `<div class="empty-state" style="grid-column:1/-1"><strong>Catálogo em atualização</strong>Em breve, novos modelos estarão disponíveis. Fale com nossa equipe pelo WhatsApp.</div>`}</div>
   </section>
+  <section class="section"><div class="section-head"><div><div class="section-kicker">DC SPORTS</div><h2>NOSSAS<br>ARTES.</h2></div><p>Condições da loja e novidades da DC Sports.</p></div>
+    <div class="product-grid">
+      <img src="assets/artes/dc-sports-story-2026-12-15-logo.jpg" alt="Bem-vindo à DC Sports" style="width:100%;border-radius:12px">
+      <img src="assets/artes/dc-sports-story-link-adaptado.jpg" alt="Escolha sua chuteira" style="width:100%;border-radius:12px">
+      <img src="assets/artes/dc-sports-arte-story-modelo-logo-original.jpg" alt="Condições DC Sports" style="width:100%;border-radius:12px">
+      <img src="assets/artes/dc-sports-banner-v2-mobile.jpg" alt="Banner DC Sports" style="width:100%;border-radius:12px">
+    </div>
+  </section>
   <section class="cta-band"><div><h2>SEU JOGO.<br>SEU ESTILO.</h2><p>Encontre a chuteira ideal para Campo, Society ou Futsal. Consulte nossa equipe e tire suas dúvidas antes de comprar.</p></div><a class="btn-dark" href="https://wa.me/${waNumber()}" target="_blank" rel="noopener">CONSULTAR PELO WHATSAPP ↗</a></section>`;
 }
 async function fetchCatalog() {
