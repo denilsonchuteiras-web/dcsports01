@@ -82,9 +82,9 @@ function homeMarkup() {
   </section>
   <section class="section"><div class="section-head"><div><div class="section-kicker">DC SPORTS</div><h2>NOSSAS<br>ARTES.</h2></div><p>Condições da loja e novidades da DC Sports.</p></div>
     <div class="product-grid">
-      <img src="assets/artes/dc-sports-story-2026-12-15-logo.jpg" alt="Bem-vindo à DC Sports" style="width:100%;border-radius:12px">
-      <img src="assets/artes/dc-sports-story-link-adaptado.jpg" alt="Escolha sua chuteira" style="width:100%;border-radius:12px">
-      <img src="assets/artes/dc-sports-arte-story-modelo-logo-original.jpg" alt="Condições DC Sports" style="width:100%;border-radius:12px">
+      <img src="assets/artes/boas-vindas.png" alt="Bem-vindo à DC Sports" style="width:100%;border-radius:12px">
+      <img src="assets/artes/catalogo-whatsapp.png" alt="Escolha sua chuteira" style="width:100%;border-radius:12px">
+      <img src="assets/artes/condicoes-loja.png" alt="Condições DC Sports" style="width:100%;border-radius:12px">
       <img src="assets/artes/dc-sports-banner-v2-mobile.jpg" alt="Banner DC Sports" style="width:100%;border-radius:12px">
     </div>
   </section>
