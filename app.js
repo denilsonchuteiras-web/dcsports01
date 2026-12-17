@@ -31,12 +31,12 @@ function ready() {
   return supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("COLE_AQUI") && SUPABASE_ANON_KEY.length>20 && !SUPABASE_ANON_KEY.includes("COLE_AQUI");
 }
 function go(path) {
-  history.pushState({}, "", path);
+  location.hash = path;
   window.scrollTo(0,0);
   renderRoute();
 }
 function route() {
-  const p=location.pathname.replace(/\/+$/,"") || "/";
+  const p=(location.hash.replace(/^#/,"").replace(/\/+$/,"")) || "/";
   if(p==="/admin") return "admin";
   if(p==="/catalogo") return "catalog";
   return "home";
@@ -71,7 +71,7 @@ function homeMarkup() {
     <div class="hero-copy"><div class="eyebrow">${esc(settings?.hero_kicker || "CHUTEIRAS IMPORTADAS")}</div>
       <h1>${esc(settings?.hero_title || "ALTO DESEMPENHO")} <em>EM CAMPO.</em></h1>
       <p>${esc(settings?.hero_subtitle || "Encontre o modelo certo para o seu estilo de jogo. Consulte disponibilidade e numeração diretamente com nossa equipe.")}</p>
-      <div class="hero-actions"><a class="btn-primary" href="/catalogo">EXPLORAR CATÁLOGO <span>↗</span></a><a class="btn-outline" href="https://wa.me/${waNumber()}" target="_blank" rel="noopener">FALAR COM A LOJA</a></div>
+      <div class="hero-actions"><a class="btn-primary" href="#/catalogo">EXPLORAR CATÁLOGO <span>↗</span></a><a class="btn-outline" href="https://wa.me/${waNumber()}" target="_blank" rel="noopener">FALAR COM A LOJA</a></div>
     </div>
     <div class="hero-art" aria-label="Ilustração abstrata de chuteira"><div class="hero-orbit"></div><div class="boot-illustration"><div class="sole"></div><div class="upper"></div><div class="stripe"></div><div class="laces"></div></div><span class="art-label">DC SPORTS01 • FOOTBALL CULTURE</span></div>
   </section>
@@ -293,8 +293,8 @@ async function renderRoute() {
 }
 function bindGlobalEvents() {
   document.addEventListener("click",async e=>{
-    const routeLink=e.target.closest("a[href='/'],a[href='/catalogo'],a[href='/admin']");
-    if(routeLink && !e.metaKey && !e.ctrlKey){e.preventDefault();document.querySelector("#main-nav")?.classList.remove("open");go(routeLink.getAttribute("href"));return;}
+    const routeLink=e.target.closest("a[href='#/'],a[href='#/catalogo'],a[href='#/admin']");
+    if(routeLink && !e.metaKey && !e.ctrlKey){e.preventDefault();document.querySelector("#main-nav")?.classList.remove("open");go(routeLink.getAttribute("href").replace(/^#/,""));return;}
     if(e.target.closest("#mobile-menu")){document.querySelector("#main-nav")?.classList.toggle("open");return;}
     if(e.target.closest("[data-close-modal]")){modalRoot.innerHTML="";return;}
     if(e.target.closest("[data-detail]")||e.target.closest("[data-tab]")||e.target.closest("[data-edit-product]")||e.target.closest("[data-delete-product]")||e.target.closest("#new-product")||e.target.closest("#new-order")||e.target.closest("[data-stock-save]")||e.target.closest("[data-save-order]")) {
@@ -319,7 +319,7 @@ function bindGlobalEvents() {
       if(error){toast(error.message,true);return;}await loadSettings();app.innerHTML=adminContent();toast("Configurações salvas.");return;
     }
   });
-  window.addEventListener("popstate",renderRoute);
+  window.addEventListener("hashchange",renderRoute);
 }
 if(ready()) supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 document.querySelector("#year").textContent=new Date().getFullYear();
