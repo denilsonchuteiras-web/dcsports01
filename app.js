@@ -11,6 +11,7 @@ let currentUser = null;
 let isOwner = false;
 let adminTab = "products";
 let catalogProducts = [];
+let routeToken = 0;
 let adminProducts = [];
 let adminOrders = [];
 let editingProductId = null;
@@ -280,16 +281,17 @@ async function handleAdminClick(e) {
   }
 }
 async function renderRoute() {
+  const token=++routeToken;
   setActiveNav();
   const r=route();
   if(!ready()) { app.innerHTML=r==="admin"?configMissingMarkup():homeMarkup(); return; }
   if(r==="admin"){await renderAdmin();return;}
   if(r==="catalog"){
     app.innerHTML=`<section class="page-loading"><span class="spinner"></span> Carregando catálogo...</section>`;
-    try{await loadSettings();await fetchCatalog();app.innerHTML=catalogMarkup();}catch(e){app.innerHTML=`<section class="section"><div class="empty-state"><strong>Não foi possível carregar o catálogo</strong>${esc(e.message)}</div></section>`;}
+    try{await loadSettings();await fetchCatalog();if(token!==routeToken)return;app.innerHTML=catalogMarkup();}catch(e){app.innerHTML=`<section class="section"><div class="empty-state"><strong>Não foi possível carregar o catálogo</strong>${esc(e.message)}</div></section>`;}
     return;
   }
-  try{await loadSettings();await fetchCatalog();app.innerHTML=homeMarkup();}catch(e){app.innerHTML=homeMarkup();toast("Não foi possível atualizar os produtos: "+e.message,true);}
+  try{await loadSettings();await fetchCatalog();if(token!==routeToken)return;app.innerHTML=homeMarkup();}catch(e){app.innerHTML=homeMarkup();toast("Não foi possível atualizar os produtos: "+e.message,true);}
 }
 function bindGlobalEvents() {
   document.addEventListener("click",async e=>{
